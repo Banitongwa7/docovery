@@ -7,8 +7,19 @@ import { contact, links } from "@/lib/site";
 import { gsap, useGSAP, EASE, prefersReducedMotion } from "@/lib/gsap";
 import SplitHeading from "@/components/motion/SplitHeading";
 import SocialLinks from "@/components/ui/SocialLinks";
+import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 
-const channels = [
+type Channel = {
+  icon: typeof Mail | typeof WhatsAppIcon;
+  label: string;
+  value: string;
+  href?: string;
+  external?: boolean;
+  /** Spans both columns on wider screens. */
+  wide?: boolean;
+};
+
+const channels: Channel[] = [
   { icon: Mail, label: "Email", value: contact.email, href: `mailto:${contact.email}` },
   {
     icon: Phone,
@@ -16,13 +27,21 @@ const channels = [
     value: contact.phone.label,
     href: `tel:${contact.phone.value}`,
   },
-  { icon: MapPin, label: "Bureau", value: `${contact.office.city}, sur rendez-vous` },
+  { icon: MapPin, label: "Bureau · sur rendez-vous", value: contact.office.city },
   { icon: Clock, label: "Horaires", value: contact.hours.weekdays },
+  {
+    icon: WhatsAppIcon,
+    label: "WhatsApp",
+    value: contact.whatsapp.label,
+    href: links.whatsapp,
+    external: true,
+    wide: true,
+  },
 ];
 
 /**
  * Left half of the V2 contact page: a tall photo panel carrying the title,
- * the four contact channels as frosted tiles, and the booking link.
+ * the contact channels as frosted tiles, and the booking link.
  */
 export default function ContactPanel() {
   const root = useRef<HTMLDivElement>(null);
@@ -51,7 +70,7 @@ export default function ContactPanel() {
     <div
       ref={root}
       data-tone="dark"
-      className="hero-open relative min-h-[38rem] overflow-hidden rounded-panel bg-[#12201f] text-white lg:min-h-[40rem]"
+      className="hero-open relative flex min-h-[38rem] flex-col justify-end overflow-hidden rounded-panel bg-[#12201f] text-white lg:min-h-[40rem]"
     >
       <div data-cp-image className="absolute inset-0">
         <Image
@@ -68,7 +87,8 @@ export default function ContactPanel() {
         className="absolute inset-0 bg-gradient-to-t from-[rgb(7_18_17/0.9)] via-[rgb(7_18_17/0.45)] to-[rgb(7_18_17/0.15)]"
       />
 
-      <div className="absolute inset-x-6 bottom-6 sm:inset-x-10 sm:bottom-10">
+      {/* In the flow (not absolute) so the panel grows instead of clipping the title when the tiles stack on phones. */}
+      <div className="relative px-6 pt-28 pb-6 sm:px-10 sm:pb-10">
         <SplitHeading
           as="h1"
           delay={0.6}
@@ -84,7 +104,7 @@ export default function ContactPanel() {
           Une personne de l&apos;équipe technique vous répond sous 24h ouvrées.
         </p>
 
-        <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+        <ul className="mt-6 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           {channels.map((channel) => {
             const body = (
               <span className="flex items-center gap-3">
@@ -102,10 +122,20 @@ export default function ContactPanel() {
               </span>
             );
             return (
-              <li key={channel.label} data-anim data-cp-tile>
+              <li
+                key={channel.label}
+                data-anim
+                data-cp-tile
+                className={
+                  channel.wide ? "sm:col-span-2 lg:col-span-1 xl:col-span-2" : undefined
+                }
+              >
                 {channel.href ? (
                   <a
                     href={channel.href}
+                    {...(channel.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
                     className="block rounded-[0.875rem] bg-white/12 px-4 py-3.5 backdrop-blur-md transition-colors duration-300 hover:bg-white/20"
                   >
                     {body}

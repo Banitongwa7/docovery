@@ -11,7 +11,8 @@ import {
   useSpring,
 } from "framer-motion";
 import { Mail, Menu, X } from "lucide-react";
-import { navItems, contact } from "@/lib/site";
+import { navItems, contact, links } from "@/lib/site";
+import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { useProjectModal } from "@/components/providers/ProjectModalProvider";
 import Logo from "@/components/ui/Logo";
 import ProjectCTA from "@/components/ui/ProjectCTA";
@@ -232,6 +233,16 @@ export default function Navbar() {
               >
                 Démarrer un projet
               </button>
+              <a
+                href={links.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="btn-outline-invert btn-lg mt-2.5 w-full"
+              >
+                <WhatsAppIcon className="size-[1.125rem]" />
+                Écrire sur WhatsApp
+              </a>
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                 <a
                   href={`mailto:${contact.email}`}

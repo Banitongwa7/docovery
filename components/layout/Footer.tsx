@@ -12,6 +12,7 @@ import SplitHeading from "@/components/motion/SplitHeading";
 import ProjectCTA from "@/components/ui/ProjectCTA";
 import { LogoMark } from "@/components/ui/Logo";
 import SocialLinks from "@/components/ui/SocialLinks";
+import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 
 const year = new Date().getFullYear();
 
@@ -169,6 +170,18 @@ export default function Footer() {
                     >
                       <Phone aria-hidden="true" className="size-4 shrink-0 text-brand" />
                       <span className="link-underline">{contact.phone.label}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={links.whatsapp}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`WhatsApp ${contact.whatsapp.label} (nouvel onglet)`}
+                      className="group inline-flex items-center gap-2.5"
+                    >
+                      <WhatsAppIcon className="size-4 shrink-0 text-brand" />
+                      <span className="link-underline">{contact.whatsapp.label}</span>
                     </a>
                   </li>
                 </ul>

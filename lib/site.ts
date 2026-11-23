@@ -20,6 +20,13 @@ export const contact = {
     label: "+243 81 072 6861",
     value: "+243810726861",
   },
+  whatsapp: {
+    label: "+243 86 466 4651",
+    /** International format without "+" or spaces, as wa.me expects. */
+    value: "243864664651",
+    /** Pre-filled first message, matching the WhatsApp Business short link. */
+    greeting: "Bonjour Docovery, j'aimerais discuter d'un projet.",
+  },
   office: {
     city: "Kinshasa",
     country: "RD Congo",
@@ -37,6 +44,7 @@ export const contact = {
 export const links = {
   meeting:
     "https://outlook.office.com/book/RendezvousaveclquipeDocovery@docovery.net/s/uZU__XDEa0qnbcmwokDrZg2?ismsaljsauthenabled",
+  whatsapp: `https://wa.me/${contact.whatsapp.value}?text=${encodeURIComponent(contact.whatsapp.greeting)}`,
 } as const;
 
 export type SocialLink = {

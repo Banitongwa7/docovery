@@ -13,6 +13,7 @@ import { useProjectModal } from "@/components/providers/ProjectModalProvider";
  * It only appears once the hero CTA has scrolled away, and steps aside as soon
  * as the footer — which carries the same call-to-action — enters the viewport,
  * so the two never compete. Hidden on the contact page, which is the form.
+ * It stops 4.75rem short of the right edge to leave room for WhatsAppButton.
  */
 export default function MobileProjectBar() {
   const { openProjectModal } = useProjectModal();
@@ -50,7 +51,7 @@ export default function MobileProjectBar() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 110, opacity: 0 }}
           transition={{ type: "spring", stiffness: 320, damping: 32 }}
-          className="fixed inset-x-3 bottom-3 z-30 rounded-[1.375rem] bg-canvas/95 p-2 shadow-[0_12px_32px_-10px_rgba(7,18,17,0.35),0_0_0_1px_rgba(7,18,17,0.06)] backdrop-blur-xl md:hidden"
+          className="fixed right-[4.75rem] bottom-3 left-3 z-30 rounded-[1.375rem] bg-canvas/95 p-2 shadow-[0_12px_32px_-10px_rgba(7,18,17,0.35),0_0_0_1px_rgba(7,18,17,0.06)] backdrop-blur-xl md:hidden"
           style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
         >
           <button

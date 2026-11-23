@@ -8,6 +8,7 @@ import { ProjectModalProvider } from "@/components/providers/ProjectModalProvide
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import MobileProjectBar from "@/components/layout/MobileProjectBar";
+import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import { siteConfig } from "@/lib/site";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
@@ -118,6 +119,7 @@ export default function RootLayout({
             <main id="contenu">{children}</main>
             <Footer />
             <MobileProjectBar />
+            <WhatsAppButton />
           </ProjectModalProvider>
         </SmoothScroll>
 
