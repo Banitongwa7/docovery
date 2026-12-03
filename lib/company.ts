@@ -188,22 +188,22 @@ export type Testimonial = {
 
 export const testimonials: Testimonial[] = [
   {
-    name: "Marie Kabongo",
-    position: "CEO, TechStart",
+    name: "Saky Beauty Shop",
+    position: "France",
     rating: 5,
-    text: "Docovery a transformé notre vision en une application mobile exceptionnelle. Leur expertise et leur professionnalisme sont sans pareil.",
+    text: "Docovery a réalisé notre idendité visuelle et notre logo. Nous avons été impressionnés par leur créativité et leur professionnalisme. Le résultat final a dépassé nos attentes.",
   },
   {
-    name: "Jean Mukendi",
-    position: "CTO, FinanceApp",
+    name: "Kash RDC",
+    position: "République Démocratique du Congo",
     rating: 5,
-    text: "Une équipe réactive et compétente qui a su comprendre nos besoins et livrer une solution dépassant nos attentes.",
+    text: "Nous avons fait appel à Docovery pour le développement de notre application mobile Kash RDC. Leur équipe a été réactive, à l'écoute de nos besoins et a livré un produit de qualité.",
   },
   {
-    name: "Sarah Nzuzi",
-    position: "Founder, EduTech",
+    name: "BhetiConnect",
+    position: "France",
     rating: 5,
-    text: "Grâce à Docovery, nous avons pu lancer notre plateforme en un temps record avec une qualité irréprochable.",
+    text: "Docovery a développé notre plateforme web BhetiConnect. Une application de mise en relation entre porteurs d'idées et investisseurs. Leur expertise technique et leur sens du design ont permis de créer une interface utilisateur intuitive et agréable.",
   },
 ];
 
