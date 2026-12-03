@@ -15,6 +15,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function CaseStudiesPage() {
+  const sectorCount = new Set(caseStudies.map((study) => study.sector)).size;
+
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Réalisations", path: "/case-studies" }])} />
@@ -32,8 +34,8 @@ export default function CaseStudiesPage() {
             </div>
             <div>
               <dt className="eyebrow">Secteurs</dt>
-              <dd className="mt-1 font-display text-3xl font-medium text-accent">
-                04
+              <dd className="mt-1 font-display text-3xl font-medium text-accent tabular-nums">
+                {String(sectorCount).padStart(2, "0")}
               </dd>
             </div>
           </dl>
